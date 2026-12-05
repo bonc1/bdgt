@@ -6,7 +6,11 @@ const supabaseUrl =
 const supabaseAnonKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
   "sb_publishable_Cj3ZCMUcRPUkCIYDitH1eg_lnlTXMA-";
+const schema = process.env.NEXT_PUBLIC_SUPABASE_SCHEMA || "public";
 
 export function createClient() {
-  return createBrowserClient(supabaseUrl, supabaseAnonKey);
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return createBrowserClient<any, any>(supabaseUrl, supabaseAnonKey, {
+    db: { schema },
+  });
 }

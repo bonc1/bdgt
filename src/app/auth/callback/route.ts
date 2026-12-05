@@ -2,6 +2,8 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
@@ -15,8 +17,11 @@ export async function GET(request: Request) {
     const supabaseAnonKey =
       process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
       "sb_publishable_Cj3ZCMUcRPUkCIYDitH1eg_lnlTXMA-";
+    const schema = process.env.NEXT_PUBLIC_SUPABASE_SCHEMA || "public";
 
-    const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const supabase = createServerClient<any, any>(supabaseUrl, supabaseAnonKey, {
+      db: { schema },
       cookies: {
         getAll() {
           return cookieStore.getAll();
@@ -41,9 +46,9 @@ export async function GET(request: Request) {
 
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      return NextResponse.redirect(`${origin}${next}`);
+      return NextResponse.redirect(`${origin}${basePath}${next}`);
     }
   }
 
-  return NextResponse.redirect(`${origin}/`);
+  return NextResponse.redirect(`${origin}${basePath}/`);
 }
