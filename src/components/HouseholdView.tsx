@@ -22,6 +22,8 @@ import { Household, HouseholdMember, Locale, ThemeMode } from "@/lib/types";
 import { translations } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 interface HouseholdViewProps {
   household: Household;
   members: HouseholdMember[];
@@ -124,7 +126,7 @@ export function HouseholdView({
       email,
       password,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${window.location.origin}${BASE_PATH}/auth/callback`,
       },
     });
     setAuthLoading(false);
@@ -157,7 +159,7 @@ export function HouseholdView({
     const { error } = await supabase.auth.signInWithOtp({
       email,
       options: {
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        emailRedirectTo: `${window.location.origin}${BASE_PATH}/auth/callback`,
       },
     });
     setAuthLoading(false);
@@ -180,7 +182,7 @@ export function HouseholdView({
     const { error } = await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: `${window.location.origin}${BASE_PATH}/auth/callback`,
       },
     });
     if (error) {
@@ -366,7 +368,7 @@ export function HouseholdView({
         <div className="flex items-center justify-between rounded-2xl bg-[#f8f8f7] px-3.5 py-2.5 text-xs border border-[#ecece9]">
           <div className="flex items-center gap-2 font-mono text-[#64645e]">
             <Database className="h-3.5 w-3.5 text-[#057b40]" />
-            <span>Supabase: ziopeltcopzvyyxsmvap</span>
+            <span>Supabase: supabase.hosanton.cloud</span>
           </div>
           <span
             className={`font-semibold ${
